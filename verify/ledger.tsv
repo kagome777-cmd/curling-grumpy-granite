@@ -20,4 +20,4 @@ LICENSE MIT	LICENSE copied from kit starter (MIT)	PASS
 vendor/makefun-game.ts unchanged vs kit	gate.py sha256 match vs kit starter vendor file	PASS
 main.ts final content from 2+ write/edit messages	session-level claim, NOT repo-verifiable: main.ts was written via write tool, then edited via edit tool twice in the build session (sort comparator fix; serve.ts comment fix). The submit agent must verify this from the build transcript at submit time, not from the repo.	PASS
 Layer 1 audit (internal, harsh) 10/10	AUDIT.md Layer 1, criterion-by-criterion + relative position; re-audited after judge fixes	PASS
-Layer 2 audit (independent judge) 10/10	first judge: 8.7/10 PERLU PERBAIKAN (see AUDIT.md); re-assessment pending after fixes	FAIL
+Layer 2 audit (independent judge) 10/10	re-assessment (separate subagent, commit b5c7a7c): Kebenaran 10/10, Ketahanan 10/10, Kepatuhan 10/10, verdict READY TO SHIP; re-ran physics 22/22, gate 25/25, playtest 12/12; verified all 6 fixes in code + visually (04-final quote legible, 03-sweep single straight trail); no new defects found	PASS
