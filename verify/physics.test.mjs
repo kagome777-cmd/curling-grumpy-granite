@@ -105,6 +105,19 @@ function approx(a, b, tol) { return Math.abs(a - b) <= tol; }
   check('not hogged past the hog line', isHogged(s2) === false, `y=${s2.y}`);
   const s3 = createStone('you', 300, 300);
   check('out of bounds past the side line', isOutOfBounds(s3) === true, `x=${s3.x}`);
+  const s4 = createStone('you', 640, 900);
+  check('out of bounds below the hack', isOutOfBounds(s4) === true, `y=${s4.y}`);
+  const s5 = createStone('you', 640, 850);
+  check('not out of bounds just below the hack', isOutOfBounds(s5) === false, `y=${s5.y}`);
+}
+
+// 8b. Degenerate collision: two stones at exactly the same spot separate.
+{
+  const a = createStone('you', 640, 400);
+  const b = createStone('ai', 640, 400);
+  collideStones([a, b]);
+  const d = Math.hypot(b.x - a.x, b.y - a.y);
+  check('degenerate collision separates coincident stones', d >= SHEET.stoneR * 2 - 0.01, `d=${d.toFixed(2)}`);
 }
 
 // 9. Hammer: the team that did not score gets it; a blank end keeps it.

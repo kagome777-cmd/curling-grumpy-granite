@@ -188,6 +188,9 @@ function nextEnd() {
   state.end++;
   if (state.end > 8) {
     state.screen = 'final';
+    // Clear speech bubbles: on the final screen they would overlap the
+    // final quote (a stone's bubble can hang over the quote line).
+    state.stones.forEach((s) => { s.bubble = null; });
     state.finalWinner = state.scoreYou > state.scoreAi ? 'you' : state.scoreYou < state.scoreAi ? 'ai' : 'draw';
     return;
   }
@@ -377,7 +380,14 @@ function runDemo(kind) {
     st.stones.push(s);
     st.current = s;
     st.sweep.active = true;
-    for (let i = 0; i < 40; i++) addBrushMark(st.sweep, SHEET.cx - 20 + i * 0.4, 460 + i * 6);
+    // One straight brush trail from the hack to the sliding stone. The
+    // scripted sweep draw already left a trail; clear it first, or the
+    // two trails fork into a Y near the stone.
+    clearTrail(st.sweep);
+    for (let i = 0; i < 60; i++) {
+      const t = i / 59;
+      addBrushMark(st.sweep, SHEET.cx - 20 * t, SHEET.hackY - (SHEET.hackY - 474) * t);
+    }
     st.skipCall = 'Gordie: HARD! HARDER! SWEEP, ye stone!';
   } else {
     // cover / final: a smug stone on the button speaks, trail from the sweep draw stays.
@@ -390,6 +400,9 @@ function runDemo(kind) {
   if (kind === 'final') {
     st.endResult = { winner: 'you', points: 2 };
     st.screen = 'final';
+    // Same rule as the real transition: no bubbles on the final screen,
+    // or a stone's bubble hangs over the final quote.
+    st.stones.forEach((s) => { s.bubble = null; });
     st.scoreYou = 6; st.scoreAi = 4;
   }
 }

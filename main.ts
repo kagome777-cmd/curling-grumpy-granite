@@ -12,8 +12,9 @@
 // hammer + last-stone advantage, draws / guards / take-outs, free-guard
 // zone, hog line, sweeping that visibly bends the line (brush trail).
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// Open game/index.html in a desktop browser to play it (static files, no
+// server needed). Outside the grader's container, MAKEFUN_OUTPUT_DIR stands
+// in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';

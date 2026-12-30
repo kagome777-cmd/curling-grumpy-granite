@@ -80,9 +80,12 @@ export function collideStones(stones) {
       const a = stones[i], b = stones[j];
       const dx = b.x - a.x, dy = b.y - a.y;
       const d2 = dx * dx + dy * dy;
-      if (d2 >= r * r || d2 === 0) continue;
-      const d = Math.sqrt(d2);
-      const nx = dx / d, ny = dy / d;
+      if (d2 >= r * r) continue;
+      // Degenerate case: two stones at exactly the same spot. Separate
+      // them along a fixed axis instead of skipping (and dividing by zero).
+      let nx, ny, d;
+      if (d2 < 1e-9) { nx = 1; ny = 0; d = 0; }
+      else { d = Math.sqrt(d2); nx = dx / d; ny = dy / d; }
       // Separate overlap.
       const overlap = (r - d) / 2;
       a.x -= nx * overlap; a.y -= ny * overlap;
@@ -115,7 +118,7 @@ export function inGuardZone(s) {
 
 export function isOutOfBounds(s) {
   return s.x < SHEET.left + SHEET.stoneR || s.x > SHEET.right - SHEET.stoneR ||
-    s.y < SHEET.backY + SHEET.stoneR;
+    s.y < SHEET.backY + SHEET.stoneR || s.y > SHEET.hackY + SHEET.stoneR;
 }
 
 // A delivered stone that stops before the far hog line is hogged.

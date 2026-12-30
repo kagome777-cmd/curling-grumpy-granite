@@ -1,0 +1,23 @@
+claim	evidence	result
+physics tests 22/22	node verify/physics.test.mjs, exit 0, "22 passed, 0 failed" (19 original + 3 new: bottom out-of-bounds x2, degenerate collision)	PASS
+must-not-break physics: MU=0 planted bug caught	node verify/physics.test.mjs with MU=0: 14 passed, 5 failed; reverted to MU=26: 19/19	PASS
+must-not-break new tests: bottom-bound + degenerate-collision bugs caught	node verify/physics.test.mjs with isOutOfBounds bottom check removed + collideStones d2===0 skip restored: 20 passed, 2 failed (both new tests); reverted: 22/22	PASS
+playtest 12/12 (boot, title->aim, AI throw, drag throw, resolve, no errors, 4 screenshots)	node verify/playtest.mjs, exit 0, "12 passed, 0 failed"	PASS
+must-not-break playtest: title-click bug caught	node verify/playtest.mjs with title click disabled: 8 passed, 4 failed; reverted: 12/12	PASS
+gate 25/25 (screenshots, dossier, determinism, no network, vendor)	python3 verify/gate.py, exit 0, "25 passed, 0 failed"	PASS
+main.ts deterministic: dossier byte-identical across two runs	gate.py: main.ts run 1 + run 2 exit 0, dossier bytes identical	PASS
+screenshots 4x 1280x900 JPEG <=256 KiB, first by name is the cover	gate.py + playtest; 01-cover.jpg 115262 B, 02-takeout.jpg 114040 B, 03-sweep.jpg 114812 B, 04-final.jpg 79706 B	PASS
+screenshots are real renders of the game's own code	playtest.mjs CDP: ?demo=cover|takeout|sweep|final staged by scripted throws through the real physics; viewed all 4 after fixes	PASS
+04-final: no bubble overlapping the final quote	main.js clears all stone bubbles on entering 'final' (real transition + demo); viewed 04-final.jpg after fix: quote "Fine. You were the better skip..." fully legible	PASS
+03-sweep: single straight brush trail, no Y-branch	main.js sweep demo clears the trail then draws one straight line of marks from the hack to the sliding stone; viewed 03-sweep.jpg after fix	PASS
+bottom out-of-bounds: stone pushed below the hack is removed	physics.js isOutOfBounds adds s.y > SHEET.hackY + SHEET.stoneR; tests: y=900 out, y=850 in	PASS
+degenerate collision: coincident stones separate	physics.js collideStones separates d2<1e-9 along a fixed axis; test: two stones at (640,400) separate to d>=30	PASS
+main.ts comment fixed	comment now says "Open game/index.html in a desktop browser" (no serve.ts reference)	PASS
+repo pushed	kagome777-cmd/curling-grumpy-granite, commit b54eccc6749ce07fc332b74cabfd1029859ca100, branch main — FIXES NOT YET COMMITTED (see note)	FAIL
+GitHub About: homepage = bounty URL, topic makefun	gh api repos/.../topics -> {"names":["makefun"]}; homepage https://make.fun/c/best-curling-game-20261228-2125	PASS
+owner.json wallet set	.makefun/owner.json: {"wallet": "DqLmCi69m1qZ2eNMf9J5tuAJiukpLy5BFPJjoPfUKLwA"}	PASS
+LICENSE MIT	LICENSE copied from kit starter (MIT)	PASS
+vendor/makefun-game.ts unchanged vs kit	gate.py sha256 match vs kit starter vendor file	PASS
+main.ts final content from 2+ write/edit messages	main.ts written via write tool, then genuine fix edits via edit tool (sort comparator; serve.ts comment) — session-level claim, not verifiable from the repo alone	FAIL
+Layer 1 audit (internal, harsh) 10/10	AUDIT.md Layer 1, criterion-by-criterion + relative position; re-audited after judge fixes	PASS
+Layer 2 audit (independent judge) 10/10	first judge: 8.7/10 PERLU PERBAIKAN (see AUDIT.md); re-assessment pending after fixes	FAIL
