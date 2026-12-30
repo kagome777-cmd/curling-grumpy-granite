@@ -1,0 +1,5 @@
+html, body { margin: 0; padding: 0; background: #101820; height: 100%; overflow: hidden; }
+body { display: flex; align-items: center; justify-content: center; font-family: Georgia, 'Times New Roman', serif; }
+#wrap { text-align: center; }
+#game { display: block; background: #dceef7; border: none; box-shadow: 0 8px 40px rgba(0,0,0,.55); }
+#hint { color: #b8c8d4; font-size: 14px; padding: 8px 0 0; letter-spacing: .02em; }
